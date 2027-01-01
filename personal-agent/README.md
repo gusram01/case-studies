@@ -33,17 +33,7 @@ The note is invented and the app runs in a test setup. I triggered the first fai
 
 ### How it works
 
-```mermaid
-flowchart LR
-    A[Android app] -->|Save a thought| B[Backend]
-    B -->|Store it first| C[(Database)]
-    B -->|Then ask for suggestions| D[AI model]
-    D -->|Title, type, tags| E{Did I edit<br/>this field?}
-    E -->|No| F[Use the suggestion]
-    E -->|Yes| G[Keep my edit]
-    F --> C
-    G --> C
-```
+<img src="images/how-it-works.png" width="400" alt="Flow diagram. The Android app sends a thought to the backend, which stores it in the database first and then asks the AI model for suggestions. For each title, type or tags suggestion: if I did not edit the field, use the suggestion; if I did, keep my edit. The result is saved in the database.">
 
 The thought is saved before the AI runs, so an AI failure doesn't lose it. The original text is also kept separately from the version I can edit.
 
